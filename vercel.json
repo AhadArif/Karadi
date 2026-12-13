@@ -1,0 +1,12 @@
+{
+  "installCommand": "cd Karadi-Vue && npm install",
+  "buildCommand": "cd Karadi-Vue && npm run build",
+  "outputDirectory": "Karadi-Vue/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+
