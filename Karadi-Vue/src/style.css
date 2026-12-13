@@ -1,0 +1,384 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Colour tokens (R G B channels, so Tailwind opacity modifiers work).
+   Values are unchanged from the previous version — palette is not
+   decided yet, so this is the only place to edit when it is.
+------------------------------------------------------------------- */
+:root {
+  --c-cream: 239 231 214;    /* #EFE7D6 */
+  --c-paper: 250 245 234;    /* #FAF5EA */
+  --c-ink: 27 23 18;         /* #1B1712 */
+  --c-charcoal: 42 38 33;    /* #2A2621 */
+  --c-clay: 193 89 45;       /* #C1592D */
+  --c-rust: 156 67 34;       /* #9C4322 */
+  --c-moss: 91 107 76;       /* #5B6B4C */
+  --c-stone: 220 210 187;    /* #DCD2BB */
+  --c-body: 74 66 53;        /* #4A4235  body copy */
+  --c-muted: 113 99 78;      /* #71634E  secondary copy */
+  --c-bark: 92 83 70;        /* #5C5346  nav / small print */
+  --c-abyss: 18 14 10;       /* #120E0A  footer black */
+
+  font-family: 'DM Sans', sans-serif;
+  color: rgb(var(--c-ink));
+  background: rgb(var(--c-cream));
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--c-cream));
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+::selection {
+  background: rgb(var(--c-clay));
+  color: rgb(var(--c-paper));
+}
+
+/* Anchored sections land clear of the floating header */
+section[id],
+footer[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Typography */
+
+.display {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+}
+
+.eyebrow {
+  font-size: .64rem;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgb(var(--c-rust));
+}
+
+.hairline {
+  height: 1px;
+  background: rgb(var(--c-rust) / .3);
+}
+
+/* Image system */
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: rgb(var(--c-stone));
+  isolation: isolate;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: rgb(var(--c-stone));
+  transition:
+    transform 900ms cubic-bezier(.2, .7, .2, 1),
+    filter 500ms ease;
+}
+
+/* Subtle bottom shade on hover */
+
+.photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(var(--c-ink) / .55),
+    rgb(var(--c-ink) / .14) 35%,
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.photo-frame:hover::after {
+  opacity: 1;
+}
+
+.photo-frame:hover img {
+  transform: scale(1.035);
+  filter: brightness(.94);
+}
+
+/* Hero */
+
+.hero-image {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-image-element {
+  will-change: transform;
+  transition: filter 500ms ease;
+}
+
+.brand-mark img {
+  transform: scale(1.8);
+}
+
+/* Grain texture, echoing the distressed logo mark */
+
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(rgb(var(--c-ink) / .9) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* Shadows */
+
+.soft-shadow {
+  box-shadow: 0 24px 70px rgb(var(--c-ink) / .16);
+}
+
+/* Buttons */
+
+.clay-button {
+  background: rgb(var(--c-clay));
+  color: rgb(var(--c-paper));
+  border-radius: 999px;
+  padding: .9rem 1.25rem;
+  font-size: .7rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  transition:
+    background .25s ease,
+    color .25s ease,
+    transform .25s ease;
+}
+
+.clay-button:hover {
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-cream));
+  transform: translateY(-2px);
+}
+
+.ghost-button {
+  background: transparent;
+  color: rgb(var(--c-paper));
+  border: 1px solid rgb(var(--c-paper) / .35);
+  border-radius: 999px;
+  padding: .85rem 1.2rem;
+  font-size: .7rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.ghost-button:hover {
+  background: rgb(var(--c-paper) / .1);
+  border-color: rgb(var(--c-paper) / .6);
+}
+
+/* Pills, chips & round buttons (layout language: soft, heavily rounded) */
+
+.knob-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  border-radius: 999px;
+  background: rgb(var(--c-cream));
+  color: rgb(var(--c-ink));
+  padding: .32rem .35rem .32rem 1.1rem;
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.knob-pill .knob {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-cream));
+  font-size: .7rem;
+  transition: background .25s ease, transform .25s ease;
+}
+
+.knob-pill:hover {
+  background: rgb(var(--c-paper));
+}
+
+.knob-pill:hover .knob {
+  background: rgb(var(--c-clay));
+  transform: rotate(45deg);
+}
+
+.knob-pill--dark {
+  background: rgb(var(--c-ink));
+  color: rgb(var(--c-cream));
+}
+
+.knob-pill--dark .knob {
+  background: rgb(var(--c-cream));
+  color: rgb(var(--c-ink));
+}
+
+.knob-pill--dark:hover {
+  background: rgb(var(--c-charcoal));
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgb(var(--c-cream) / .94);
+  color: rgb(var(--c-ink));
+  padding: .5rem .95rem;
+  font-size: .64rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .25s ease, color .25s ease;
+}
+
+a.chip:hover {
+  background: rgb(var(--c-clay));
+  color: rgb(var(--c-paper));
+}
+
+.chip--glass {
+  background: rgb(var(--c-ink) / .38);
+  color: rgb(var(--c-cream));
+  border: 1px solid rgb(var(--c-cream) / .22);
+  backdrop-filter: blur(10px);
+}
+
+a.chip--glass:hover {
+  background: rgb(var(--c-clay));
+  border-color: transparent;
+}
+
+.circle-btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background: rgb(var(--c-cream));
+  color: rgb(var(--c-ink));
+  font-size: .8rem;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+
+.circle-btn:hover {
+  background: rgb(var(--c-clay));
+  color: rgb(var(--c-paper));
+  transform: rotate(45deg);
+}
+
+/* Navigation */
+
+.nav-link {
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgb(var(--c-bark));
+  transition: color .2s ease;
+}
+
+.nav-link:hover,
+.nav-link[aria-current='true'] {
+  color: rgb(var(--c-rust));
+}
+
+/* Reveal animation */
+
+.reveal {
+  animation: rise .8s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Horizontal scrollers hide their scrollbar (mobile card rows) */
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .photo-frame {
+    border-radius: 1.5rem;
+  }
+
+  .photo-frame img {
+    object-position: center;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-image-element,
+  .photo-frame img {
+    transform: none !important;
+  }
+}
