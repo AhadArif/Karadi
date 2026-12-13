@@ -64,9 +64,11 @@ import { contact, links, logo } from '../data/site'
           </p>
 
           <div class="mt-10 flex flex-col justify-between gap-3 border-t border-clay/25 pt-5 text-xs text-bark md:flex-row">
-            <span>© 2026 Karadi Coffee · HSR Layout, Bengaluru</span>
-            <a href="#top" class="font-bold text-clay">Back to top ↑</a>
-          </div>
+  <span>© 2026 Karadi Coffee · HSR Layout, Bengaluru</span>
+  <div class="flex gap-4">
+    <!-- <a href="https://www.juxaria.in" target="_blank" rel="noopener noreferrer" class="font-bold text-clay">By Juxaria</a> -->
+  </div>
+</div>
         </div>
       </div>
     </footer>
